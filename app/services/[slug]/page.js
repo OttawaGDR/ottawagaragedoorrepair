@@ -179,16 +179,6 @@ export default async function ServicePage({ params }) {
             </div>
             <div>
               <div className="light-card" style={{ padding: 36 }}>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.3rem', color: 'var(--navy)', marginBottom: 20 }}>
-                  Keywords We Rank For
-                </h3>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 28 }}>
-                  {service.keywords.map(kw => (
-                    <span key={kw} className="service-tag" style={{ background: 'rgba(249,115,22,0.08)', color: 'var(--orange)', padding: '6px 14px' }}>
-                      🔍 {kw}
-                    </span>
-                  ))}
-                </div>
                 <div style={{ background: 'var(--gray-100)', borderRadius: 12, padding: 20 }}>
                   <div style={{ fontWeight: 700, color: 'var(--navy)', marginBottom: 12, fontSize: '0.9rem' }}>Service Details</div>
                   {[['Starting Price', service.price], ['Typical Duration', service.time], ['Warranty', service.warranty], ['Availability', 'Same Day']].map(([label, value]) => (

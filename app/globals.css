@@ -1294,8 +1294,9 @@ select.form-input option { background: var(--navy-mid); color: white; }
   animation: shimmer 3s linear infinite;
 }
 
-.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.reveal.revealed { opacity: 1; transform: translateY(0); }
+/* Phase 1a: content is visible immediately (no hidden reveal state on load / no-JS / slow devices) */
+.reveal,
+.reveal.revealed { opacity: 1; transform: none; transition: none; }
 
 @media (max-width: 768px) {
   .section { padding: 60px 0; }
@@ -1887,4 +1888,22 @@ select.form-input option { background: var(--navy-mid); color: white; }
   .faq-hub-card-num { display: none; }
   .faq-hub-topic { min-width: 100%; }
   .faq-hub-bottom-cta { padding: 22px 20px !important; }
+}
+
+/* Phase 1a: sticky bottom call/quote bar is mobile-only */
+@media (min-width: 769px) {
+  .sticky-bottom-cta { display: none !important; }
+  body.has-sticky-cta { padding-bottom: 0; }
+}
+@media (max-width: 768px) {
+  /* Keep the fixed bar from covering footer / page content */
+  body.has-sticky-cta { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  footer { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important; }
+  /* Other Services grid: stack in one column instead of three ~105px columns */
+  [style*="grid-template-columns:repeat(3"],
+  [style*="grid-template-columns: repeat(3"] { grid-template-columns: 1fr !important; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  [style*="grid-template-columns:repeat(3"],
+  [style*="grid-template-columns: repeat(3"] { grid-template-columns: repeat(2, 1fr) !important; }
 }
