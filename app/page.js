@@ -1,20 +1,17 @@
-import { services, areas, faqs, blogPosts, PHONE, PHONE_HREF, homepageStats, BUSINESS_NAME } from '../lib/data';
+import { services, areas, faqs, blogPosts, PHONE, PHONE_HREF, homepageStats } from '../lib/data';
 import {
   META_TITLE_HOME,
   META_DESCRIPTION_HOME,
   OG_SITE_NAME,
   SITE_ALTERNATE_NAMES,
-  SITE_BRAND,
   SITE_NAME,
   SITE_URL,
   WEBSITE_ID,
   siteOgImage,
 } from '../lib/seo';
 import {
-  trustBarItems,
   howItWorksSteps,
   howItWorksPromiseItems,
-  gallerySection,
   finalCtaCopy,
 } from '../lib/siteCopy';
 import Icon from './components/Icons';
@@ -62,7 +59,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
       <Hero />
-      <TrustBar />
+      <CallbackBand />
       <Stats />
       <Services />
       <QuoteCalculator services={services} />
@@ -77,7 +74,7 @@ export default function HomePage() {
 
 function Hero() {
   return (
-    <section className="grid-bg hero-section">
+    <section className="hero-section">
       <div className="container hero-container">
         <div className="hero-grid">
           <div className="hero-copy">
@@ -98,50 +95,72 @@ function Hero() {
               <a href={PHONE_HREF} className="btn-primary hero-cta-primary">
                 <Icon name="phone" size={20} /> Call {PHONE}
               </a>
-              <div className="hero-cta-secondary">
-                <a href="/contact" className="hero-cta-link">Free quote</a>
-                <span className="hero-cta-divider" aria-hidden="true">·</span>
-                <a href="/booking" className="hero-cta-link">Book a visit</a>
-              </div>
+              <a href="#callback" className="btn-secondary hero-cta-quote">
+                Request a Callback
+              </a>
             </div>
-            <div className="hero-request-mobile glass-card border-glow">
-              <ContactCallbackForm services={services} areas={areas} variant="hero" />
+            <div className="hero-cta-secondary">
+              <a href="/contact" className="hero-cta-link">Free quote</a>
+              <span className="hero-cta-divider" aria-hidden="true">·</span>
+              <a href="/booking" className="hero-cta-link">Book a visit</a>
             </div>
           </div>
-          <div className="hide-mobile hero-request-desktop">
-            <div className="glass-card border-glow hero-request-card">
-              <ContactCallbackForm services={services} areas={areas} variant="hero" />
+
+          <div className="hero-media">
+            <div className="hero-photo-frame">
+              <img
+                src="/images/garage-door-panel-repair-ottawa.jpg"
+                alt="Garage door panel and track repair completed on a residential door"
+                width={800}
+                height={600}
+                fetchPriority="high"
+                className="hero-photo-img"
+              />
+              <div className="hero-photo-badge">
+                <span className="hero-photo-dot" aria-hidden="true" />
+                Typical arrival under 90 min
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <div className="hero-gradient-bottom" aria-hidden="true" />
     </section>
   );
 }
 
-function TrustBar() {
+function CallbackBand() {
   return (
-    <div className="trust-bar">
-      <div className="marquee-wrapper">
-        <div className="marquee-track">
-          {[...trustBarItems, ...trustBarItems].map((item, i) => (
-            <span key={i} className="marquee-item">
-              <Icon name={item.icon} size={18} className="text-white" />
-              {item.label}
-              <span className="marquee-sep">◆</span>
-            </span>
-          ))}
+    <section id="callback" className="section section-alt callback-band">
+      <div id="quote" className="callback-anchor" aria-hidden="true" />
+      <div className="container">
+        <div className="callback-grid">
+          <div className="callback-intro">
+            <span className="section-label">Fast Response</span>
+            <h2 className="heading-lg reveal">
+              Need a technician today? Request a callback or text.
+            </h2>
+            <p className="callback-intro-p">
+              Tell us what went wrong and your neighbourhood. A local Ottawa technician responds within 90 minutes with clear next steps and upfront pricing.
+            </p>
+            <ul className="callback-points">
+              <li><Icon name="clock" size={18} /> 9 AM–9 PM daily · 24/7 emergency line</li>
+              <li><Icon name="shield" size={18} /> Stocked service vans for one-trip repairs</li>
+              <li><Icon name="phone" size={18} /> Prefer to talk now? <a href={PHONE_HREF} className="callback-phone-link">{PHONE}</a></li>
+            </ul>
+          </div>
+          <div className="surface-card callback-form-card">
+            <ContactCallbackForm services={services} areas={areas} variant="hero" />
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
 function Stats() {
   const stats = homepageStats;
   return (
-    <section className="section-sm stats-section">
+    <section className="section-sm section-white stats-section">
       <div className="container">
         <div className="stats-grid">
           {stats.map((s, i) => (
@@ -158,12 +177,12 @@ function Stats() {
 
 function Services() {
   return (
-    <section className="section">
+    <section className="section section-alt">
       <div className="container">
         <div className="section-intro">
           <span className="section-label">What We Fix</span>
           <h2 className="heading-xl reveal">
-            Garage Door Services Ottawa & <em className="text-orange">Garage Door Repairs</em>
+            Garage Door Services Ottawa &amp; <span className="text-orange-ink">Garage Door Repairs</span>
           </h2>
           <p className="section-intro-p">
             Garage door opener repair, spring replacement, cables, new doors. Same-day garage door services across Ottawa.
@@ -171,15 +190,23 @@ function Services() {
         </div>
         <div className="services-grid">
           {services.map((service) => (
-            <a key={service.slug} href={`/services/${service.slug}`} className="glass-card card-shine reveal service-card">
-              {service.image && (
+            <a key={service.slug} href={`/services/${service.slug}`} className="surface-card reveal service-card">
+              {service.image ? (
                 <div className="service-card-img-wrap">
-                  <img src={service.image} alt={service.imageAlt || service.title} />
+                  <img src={service.image} alt={service.imageAlt || service.title} loading="lazy" />
+                </div>
+              ) : (
+                <div className="service-card-img-wrap service-card-img-fallback">
+                  <div className="service-card-fallback-icon">
+                    <Icon name={service.slug} size={36} />
+                  </div>
                 </div>
               )}
               <div className="service-card-body">
                 <div className="service-card-header">
-                  <div className="icon-wrap"><Icon name={service.slug} size={40} /></div>
+                  <span className="service-card-icon-tile">
+                    <Icon name={service.slug} size={20} />
+                  </span>
                   <span className="service-tag">{service.price}</span>
                 </div>
                 <h3 className="service-card-title">{service.title}</h3>
@@ -200,32 +227,29 @@ function Services() {
 
 function HowItWorks() {
   return (
-    <section className="section section-light">
+    <section className="section section-alt">
       <div className="container">
         <div className="section-intro">
-          <span className="section-label text-orange">Service Flow</span>
-          <h2 className="heading-xl reveal text-navy">Your Door Fixed in 3 Steps</h2>
-          <p className="section-intro-p" style={{ color: 'var(--gray-600)', maxWidth: 560, margin: '16px auto 0' }}>
+          <span className="section-label">Service Flow</span>
+          <h2 className="heading-xl reveal">Your Door Fixed in 3 Steps</h2>
+          <p className="section-intro-p">
             One call or online request. A stocked van. A working door — usually the same day.
           </p>
         </div>
-        <div className="steps-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+        <div className="steps-grid">
           {howItWorksSteps.map((step, i) => (
-            <div key={i} className="reveal step-item">
-              <div className="step-bg-num" aria-hidden="true">{step.num}</div>
-              <div className="step-inner">
-                <div className="step-icon">{step.num}</div>
-                <h3 className="step-title">{step.title}</h3>
-                <p className="step-desc">{step.desc}</p>
-              </div>
+            <div key={i} className="surface-card reveal step-item">
+              <div className="step-icon">{step.num}</div>
+              <h3 className="step-title">{step.title}</h3>
+              <p className="step-desc">{step.desc}</p>
             </div>
           ))}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 16, marginTop: 48, padding: '28px 24px', background: 'var(--navy)', borderRadius: 16 }}>
+        <div className="promise-strip">
           {howItWorksPromiseItems.map((item) => (
-            <div key={item.sub} style={{ textAlign: 'center' }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.35rem', color: 'var(--orange)' }}>{item.label}</div>
-              <div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.65)', marginTop: 4 }}>{item.sub}</div>
+            <div key={item.sub} className="promise-strip-item">
+              <div className="promise-strip-label">{item.label}</div>
+              <div className="promise-strip-sub">{item.sub}</div>
             </div>
           ))}
         </div>
@@ -242,7 +266,7 @@ function Areas() {
     .filter(Boolean);
 
   return (
-    <section className="section areas-section">
+    <section className="section section-white areas-section">
       <div className="container">
         <div className="areas-grid">
           <div className="areas-intro">
@@ -286,20 +310,24 @@ function FAQ() {
     mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
   return (
-    <section className="section" style={{ background: 'var(--navy-mid)' }}>
+    <section className="section section-alt">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 80, alignItems: 'start' }}>
-          <div style={{ position: 'sticky', top: 100 }}>
+        <div className="faq-layout">
+          <div className="faq-sidebar">
             <span className="section-label">FAQ</span>
-            <h2 className="heading-lg reveal" style={{ marginBottom: 16 }}>Common Questions About Garage Door Services & Repairs in Ottawa</h2>
-            <p style={{ color: 'rgba(255,255,255,0.65)', marginTop: 16, lineHeight: 1.75, fontSize: '0.92rem' }}>Can&apos;t find your answer? <a href="/contact" style={{ color: 'var(--orange)', fontWeight: 600 }}>Contact us</a> or call directly.</p>
-            <a href={PHONE_HREF} className="btn-primary" style={{ marginTop: 28, display: 'inline-flex', alignItems: 'center', gap: 8 }}><Icon name="phone" size={20} /> {PHONE}</a>
+            <h2 className="heading-lg reveal">Common Questions About Garage Door Services &amp; Repairs in Ottawa</h2>
+            <p className="faq-sidebar-p">
+              Can&apos;t find your answer? <a href="/contact" className="text-orange-link">Contact us</a> or call directly.
+            </p>
+            <a href={PHONE_HREF} className="btn-primary faq-call-btn">
+              <Icon name="phone" size={19} /> {PHONE}
+            </a>
           </div>
-          <div>
+          <div className="faq-list">
             {faqs.map((faq, i) => (
               <div key={i} className="faq-item">
-                <button className="faq-question">{faq.q}<span className="faq-icon">+</span></button>
+                <button type="button" className="faq-question">{faq.q}<span className="faq-icon">+</span></button>
                 <div className="faq-answer">{faq.a}</div>
               </div>
             ))}
@@ -311,35 +339,48 @@ function FAQ() {
 }
 
 function Blog() {
-  const blogIcons = ['dollar', 'wrench', 'weather', 'door', 'clock', 'smartphone'];
+  const featuredPosts = blogPosts.slice(0, 3);
+  const morePosts = blogPosts.slice(3);
+
   return (
-    <section className="section" style={{ background: 'var(--navy)' }}>
+    <section className="section section-white">
       <div className="container">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 56, flexWrap: 'wrap', gap: 20 }}>
+        <div className="blog-header-row">
           <div>
             <span className="section-label">Ottawa Garage Door Tips</span>
             <h2 className="heading-xl reveal">From Our Blog</h2>
           </div>
-          <a href="/blog" style={{ color: 'var(--orange)', fontWeight: 700, textDecoration: 'none', fontSize: '0.9rem', letterSpacing: '0.05em' }}>VIEW ALL POSTS →</a>
+          <a href="/blog" className="blog-view-all">View all posts →</a>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 28 }}>
-          {blogPosts.map((post, i) => (
-            <a key={post.slug} href={`/blog/${post.slug}`} className="glass-card card-shine reveal" style={{ textDecoration: 'none', color: 'inherit', display: 'block', overflow: 'hidden' }}>
-              <div style={{ height: 180, background: 'linear-gradient(135deg, var(--navy-light), var(--navy-mid))', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
-                <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 50%, rgba(249,115,22,0.08), transparent 70%)' }} />
-                <span style={{ color: 'var(--orange)', opacity: 0.9 }}><Icon name={blogIcons[i % blogIcons.length]} size={56} /></span>
-              </div>
-              <div style={{ padding: 28 }}>
-                <span className="service-tag">{post.category}</span>
-                <h3 style={{ fontWeight: 700, fontSize: '1rem', lineHeight: 1.45, marginTop: 14, marginBottom: 10, color: 'white' }}>{post.title}</h3>
-                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.87rem', lineHeight: 1.65 }}>{post.excerpt}</p>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 20, fontSize: '0.78rem', color: 'rgba(255,255,255,0.4)' }}>
-                  <span>{post.date}</span><span>{post.readTime}</span>
-                </div>
+        <div className="blog-featured-grid">
+          {featuredPosts.map((post) => (
+            <a key={post.slug} href={`/blog/${post.slug}`} className="surface-card reveal blog-card">
+              <span className="service-tag">{post.category}</span>
+              <h3 className="blog-card-title">{post.title}</h3>
+              <p className="blog-card-excerpt">{post.excerpt}</p>
+              <div className="blog-card-meta">
+                <span>{post.date}</span>
+                <span>{post.readTime}</span>
               </div>
             </a>
           ))}
         </div>
+        {morePosts.length > 0 && (
+          <div className="blog-more-wrap">
+            <h3 className="blog-more-heading">More repair guides &amp; winter tips</h3>
+            <ul className="blog-more-list">
+              {morePosts.map((post) => (
+                <li key={post.slug}>
+                  <a href={`/blog/${post.slug}`} className="blog-more-link">
+                    <span className="blog-more-cat">{post.category}</span>
+                    <span className="blog-more-title">{post.title}</span>
+                    <span className="blog-more-arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -347,23 +388,23 @@ function Blog() {
 
 function FinalCTA() {
   return (
-    <section id="quote" style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #040d1a 0%, #0f2040 50%, #040d1a 100%)', padding: '110px 0', textAlign: 'center' }}>
-      <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(ellipse at 50% 50%, rgba(249,115,22,0.12) 0%, transparent 65%)' }} />
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(249,115,22,0.4), transparent)' }} />
-      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)', borderRadius: 100, padding: '8px 20px', marginBottom: 36, color: '#4ade80', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.08em' }}>
-          {finalCtaCopy.badge}
-        </div>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', fontWeight: 900,  color: 'white', marginBottom: 20, lineHeight: 1.05, textShadow: '0 2px 20px rgba(0,0,0,0.5)' }}>
-          GARAGE DOOR PROBLEM?<br />
-          <span style={{ color: 'var(--orange)' }}>WE FIX IT TODAY.</span>
+    <section className="section-ink final-cta-section">
+      <div className="container final-cta-inner">
+        <div className="final-cta-badge">{finalCtaCopy.badge}</div>
+        <h2 className="final-cta-title">
+          Garage door problem?<br />
+          <span className="final-cta-accent">We fix it today.</span>
         </h2>
-        <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '1.05rem', marginBottom: 48, maxWidth: 480, margin: '0 auto 48px', lineHeight: 1.75 }}>
-          Open 9 AM–9 PM daily. <a href="/services/emergency-repair" style={{ color: 'var(--orange)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 2 }}>Emergency line</a> overnight. Most repairs wrapped up in one trip.
+        <p className="final-cta-p">
+          Open 9 AM–9 PM daily. <a href="/services/emergency-repair" className="final-cta-inline-link">Emergency line</a> overnight. Most repairs wrapped up in one trip.
         </p>
-        <div style={{ display: 'flex', gap: 20, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <a href={PHONE_HREF} className="btn-primary" style={{ fontSize: '1.1rem', padding: '18px 44px', display: 'inline-flex', alignItems: 'center', gap: 10 }}><Icon name="emergency" size={22} /> Call Now: {PHONE}</a>
-          <a href="/contact" className="btn-secondary" style={{ fontSize: '1rem' }}>Book Online →</a>
+        <div className="final-cta-actions">
+          <a href={PHONE_HREF} className="btn-primary final-cta-btn">
+            <Icon name="emergency" size={20} /> Call Now: {PHONE}
+          </a>
+          <a href="/contact" className="btn-secondary btn-secondary-on-dark">
+            Book Online →
+          </a>
         </div>
       </div>
     </section>

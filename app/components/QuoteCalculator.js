@@ -1,25 +1,26 @@
 'use client';
 
 import { useState } from 'react';
-import { PHONE_HREF } from '../../lib/data';
+import { PHONE, PHONE_HREF } from '../../lib/data';
+import Icon from './Icons';
 
 export default function QuoteCalculator({ services }) {
   const [slug, setSlug] = useState('');
   const selected = services.find((s) => s.slug === slug);
 
   return (
-    <section className="section" style={{ background: 'var(--navy-mid)', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+    <section className="section section-white quote-calc-section">
       <div className="container">
-        <div style={{ maxWidth: 520, margin: '0 auto', textAlign: 'center' }}>
+        <div className="quote-calc-inner">
           <span className="section-label">Quick Price</span>
-          <h2 className="heading-xl reveal" style={{ marginBottom: 12 }}>
-            Get a <span style={{ color: 'var(--orange)' }}>Price Range</span>
+          <h2 className="heading-xl reveal">
+            Get a <span className="text-orange-ink">Price Range</span>
           </h2>
-          <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.98rem', marginBottom: 28, lineHeight: 1.7 }}>
+          <p className="section-intro-p">
             Select your issue below for a typical price range. Final quote after we inspect.
           </p>
-          <div className="glass-card" style={{ padding: 32, textAlign: 'left' }}>
-            <label htmlFor="quote-service" style={{ display: 'block', fontWeight: 600, color: 'rgba(255,255,255,0.9)', marginBottom: 10, fontSize: '0.9rem' }}>
+          <div className="surface-card quote-calc-card">
+            <label htmlFor="quote-service" className="form-label">
               What do you need?
             </label>
             <select
@@ -27,7 +28,7 @@ export default function QuoteCalculator({ services }) {
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
               className="form-input"
-              style={{ width: '100%', marginBottom: 20 }}
+              style={{ width: '100%' }}
             >
               <option value="">Select a service...</option>
               {services.map((s) => (
@@ -35,12 +36,12 @@ export default function QuoteCalculator({ services }) {
               ))}
             </select>
             {selected && (
-              <div style={{ padding: '20px 0', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-                <div style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', marginBottom: 6 }}>Typical price range</div>
-                <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--orange)' }}>{selected.price}</div>
-                <div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.5)', marginTop: 8 }}>~{selected.time} · {selected.warranty} warranty</div>
-                <a href={PHONE_HREF} className="btn-primary" style={{ marginTop: 20, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                  📞 Call for Exact Quote
+              <div className="quote-calc-result">
+                <div className="quote-calc-meta-label">Typical price range</div>
+                <div className="quote-calc-price">{selected.price}</div>
+                <div className="quote-calc-sub">~{selected.time} · {selected.warranty} warranty</div>
+                <a href={PHONE_HREF} className="btn-primary quote-calc-cta">
+                  <Icon name="phone" size={18} /> Call {PHONE} for Exact Quote
                 </a>
               </div>
             )}

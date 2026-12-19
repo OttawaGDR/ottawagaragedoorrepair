@@ -1,4 +1,4 @@
-/** Same mark as app/icon.svg (favicon) — navy tile, orange house, light door */
+/** Brand mark — ink tile, signal orange house, crisp white door */
 export default function LogoMark({ className = 'logo-mark' }) {
   return (
     <svg
@@ -8,9 +8,9 @@ export default function LogoMark({ className = 'logo-mark' }) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="32" height="32" rx="6" fill="#0f172a" />
+      <rect width="32" height="32" rx="6" fill="#14171c" />
       <path fill="#f97316" d="M6 14 L16 7 L26 14 V26 H6 Z" />
-      <rect x="11" y="17" width="10" height="9" rx="1" fill="#e2e8f0" />
+      <rect x="11" y="17" width="10" height="9" rx="1" fill="#ffffff" />
     </svg>
   );
 }

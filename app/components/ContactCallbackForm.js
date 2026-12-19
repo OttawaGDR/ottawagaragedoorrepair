@@ -135,10 +135,10 @@ export default function ContactCallbackForm({ services, areas, variant = 'page' 
         </>
       ) : (
         <>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 800, color: 'white', marginBottom: 6 }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 800, color: 'var(--ink)', marginBottom: 6 }}>
             Request a Callback or Text
           </h2>
-          <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem', marginBottom: 20 }}>
+          <p style={{ color: 'var(--ink-muted)', fontSize: '0.88rem', marginBottom: 20 }}>
             We respond within 90 minutes across Ottawa
           </p>
         </>
