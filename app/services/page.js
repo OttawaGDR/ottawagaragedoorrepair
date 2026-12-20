@@ -170,7 +170,7 @@ export default function ServicesPage() {
           </nav>
           <div style={{ maxWidth: 700 }}>
             <span className="badge" style={{ marginBottom: 24, display: 'inline-flex', alignItems: 'center', gap: 6 }}><Icon name="bolt" size={16} style={{ color: 'var(--orange-bright)' }} /> Same-Day Service</span>
-            <h1 className="display-xl" style={{ marginBottom: 24, color: 'white' }}>
+            <h1 className="display-xl" style={{ marginBottom: 24 }}>
               GARAGE DOOR SERVICES<br />
               <span className="text-gradient glow-text">OTTAWA</span>
             </h1>
@@ -182,15 +182,15 @@ export default function ServicesPage() {
             </div>
           </div>
         </div>
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 80, background: 'linear-gradient(transparent, var(--navy))', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 80, background: 'linear-gradient(transparent, var(--bg-alt))', pointerEvents: 'none' }} />
       </section>
 
       {/* STATS */}
-      <section style={{ background: 'var(--navy-mid)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+      <section style={{ background: 'var(--bg-alt)', borderBottom: '1px solid var(--border)' }}>
         <div className="container">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 0 }}>
             {servicesPageStats.map((s, i) => (
-              <div key={i} style={{ padding: '32px 24px', textAlign: 'center', borderRight: i < 3 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
+              <div key={i} style={{ padding: '32px 24px', textAlign: 'center', borderRight: i < 3 ? '1px solid var(--border)' : 'none' }}>
                 <div className="stat-number" style={{ fontSize: '2.8rem' }}>{s.number}</div>
                 <div className="stat-label">{s.label}</div>
               </div>
@@ -200,7 +200,7 @@ export default function ServicesPage() {
       </section>
 
       {/* SERVICE PAGE LINKS */}
-      <section id="service-pages" className="section-sm" style={{ background: 'var(--navy-mid)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+      <section id="service-pages" className="section-sm" style={{ background: 'var(--bg-alt)', borderBottom: '1px solid var(--border)' }}>
         <div className="container">
           <h2 className="heading-lg" style={{ marginBottom: 8, textAlign: 'center' }}>Choose a Service</h2>
           <p style={{ color: 'var(--gray-400)', marginBottom: 28, textAlign: 'center', fontSize: '0.95rem' }}>
@@ -219,7 +219,7 @@ export default function ServicesPage() {
       </section>
 
       {/* REAL JOBS GALLERY */}
-      <section className="section" style={{ background: 'var(--navy)' }}>
+      <section className="section" style={{ background: 'var(--bg-alt)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: 60 }}>
             <span className="section-label">{servicesGallerySection.label}</span>
@@ -253,7 +253,7 @@ export default function ServicesPage() {
                   <div style={{
                     position: 'absolute', top: 12, right: 12,
                     background: job.color,
-                    color: 'white', fontSize: '0.72rem', fontWeight: 800,
+                    color: 'var(--ink)', fontSize: '0.72rem', fontWeight: 800,
                     padding: '5px 12px', borderRadius: 100,
                     letterSpacing: '0.06em', textTransform: 'uppercase',
                   }}>{job.tag}</div>
@@ -263,7 +263,7 @@ export default function ServicesPage() {
                   <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem',  marginBottom: 10 }}>{job.title}</h3>
                   <p style={{ color: 'var(--gray-400)', fontSize: '0.88rem', lineHeight: 1.65, marginBottom: 16 }}>{job.desc}</p>
                   <div style={{ display: 'flex', gap: 10 }}>
-                    <span style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)', fontSize: '0.78rem', fontWeight: 600, padding: '5px 12px', borderRadius: 100 }}>
+                    <span style={{ background: 'var(--bg-alt)', border: '1px solid var(--border)', color: 'var(--ink-muted)', fontSize: '0.78rem', fontWeight: 600, padding: '5px 12px', borderRadius: 100 }}>
                       ⏱️ {job.time}
                     </span>
                     <span style={{ background: `${job.color}18`, border: `1px solid ${job.color}33`, color: job.color, fontSize: '0.78rem', fontWeight: 600, padding: '5px 12px', borderRadius: 100 }}>
@@ -301,7 +301,7 @@ export default function ServicesPage() {
       </section>
 
       {/* MAIN SERVICES - DETAILED */}
-      <section id="main-services" className="section" style={{ background: 'var(--navy)' }}>
+      <section id="main-services" className="section" style={{ background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: 72 }}>
             <span className="section-label">Detailed Services</span>
@@ -350,15 +350,15 @@ export default function ServicesPage() {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16, marginBottom: 32 }}>
                     {service.features.map((feature, j) => (
                       <div key={j} style={{
-                        background: 'rgba(255,255,255,0.04)',
-                        border: '1px solid rgba(255,255,255,0.08)',
+                        background: 'var(--bg-alt)',
+                        border: '1px solid var(--border)',
                         borderRadius: 14, padding: '18px 20px',
                         display: 'flex', gap: 14, alignItems: 'flex-start',
                         transition: 'all 0.3s ease',
                       }}>
                         <div style={{ width: 24, height: 24, borderRadius: '50%', background: 'rgba(34,197,94,0.15)', border: '1.5px solid rgba(34,197,94,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2, fontSize: '0.85rem', color: '#4ade80', fontWeight: 800 }}>✓</div>
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: '0.92rem', marginBottom: 4, color: 'white' }}>{feature.title}</div>
+                          <div style={{ fontWeight: 700, fontSize: '0.92rem', marginBottom: 4, color: 'var(--ink)' }}>{feature.title}</div>
                           <div style={{ color: 'var(--gray-400)', fontSize: '0.85rem', lineHeight: 1.6 }}>{feature.desc}</div>
                         </div>
                       </div>

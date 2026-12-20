@@ -1,4 +1,4 @@
-import { PHONE, PHONE_HREF, aboutStats, JOBS_TOTAL, BUSINESS_NAME } from '../../lib/data';
+import { PHONE, PHONE_HREF, aboutStats, areas, JOBS_TOTAL, BUSINESS_NAME } from '../../lib/data';
 import { aboutStoryCards } from '../../lib/siteCopy';
 
 import { buildPageMetadata, META_AREA_LIST, META_CTA } from '../../lib/seo';
@@ -9,21 +9,36 @@ export const metadata = buildPageMetadata({
   path: '/about',
 });
 
+const values = [
+  { icon: '🤝', title: 'Honesty First', desc: 'You see the full price in writing before work starts. If a repair beats a replacement, we say so — even when it means a smaller bill.' },
+  { icon: '⚡', title: 'Fast Response', desc: 'Same-day service 7 days a week. Emergency calls answered within 90 minutes across all Ottawa — no overtime premium.' },
+  { icon: '🏆', title: 'Premium Parts Only', desc: 'Every truck carries LiftMaster, Chamberlain, Garaga, and Clopay parts. We never substitute cheap hardware.' },
+  { icon: '❄️', title: 'Ottawa Climate Experts', desc: 'Specializing in how Ottawa extreme temperature swings affect every component of a garage door system.' },
+  { icon: '🏘️', title: 'True Local Business', desc: 'Not a franchise or call centre. A real Ottawa family that lives here, hires local, and genuinely cares about this community.' },
+  { icon: '💯', title: 'We Stand Behind Our Work', desc: 'All labour guaranteed 90 days minimum. If something is not right after we leave, we come back and fix it — no questions asked.' },
+];
+
 export default function AboutPage() {
   return (
-    <div className="about-page">
-      <section className="about-section about-hero" style={{ padding: '80px 0 60px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+    <div className="ogdr-page about-page">
+      {/* HERO */}
+      <section className="ogdr-hero about-hero">
         <div className="container">
+          <nav className="ogdr-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">›</span>
+            <span className="ogdr-breadcrumb-current">About</span>
+          </nav>
           <div className="about-hero-grid">
-            <div style={{ minWidth: 0 }}>
-              <span className="badge" style={{ marginBottom: 24, display: 'inline-flex' }}>🏆 Ottawa Family Business Since 2020</span>
-              <h1 className="display-xl" style={{ marginBottom: 20 }}>
+            <div className="ogdr-hero-copy">
+              <span className="section-label">Ottawa Family Business Since 2020</span>
+              <h1 className="display-xl ogdr-hero-title">
                 NOT JUST A<br />COMPANY —<br /><span className="text-gradient">YOUR NEIGHBOURS</span>
               </h1>
-              <p style={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.85, fontSize: '1.05rem', marginBottom: 32, maxWidth: 480 }}>
-                {BUSINESS_NAME} is a local garage door crew — repairs, openers, and installs across <a href="/areas" style={{ color: 'var(--orange)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 2 }}>every Ottawa neighbourhood</a>. Clear pricing before work starts. Repair when it makes sense; replace only when it should.
+              <p className="ogdr-hero-lead">
+                {BUSINESS_NAME} is a local garage door crew — repairs, openers, and installs across <a href="/areas">every Ottawa neighbourhood</a>. Clear pricing before work starts. Repair when it makes sense; replace only when it should.
               </p>
-              <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+              <div className="ogdr-hero-actions">
                 <a href={PHONE_HREF} className="btn-primary">📞 Call {PHONE}</a>
                 <a href="/contact" className="btn-secondary">Contact Us →</a>
                 <a href="#story" className="btn-secondary">Our Story →</a>
@@ -31,10 +46,10 @@ export default function AboutPage() {
             </div>
             <div className="about-stats-grid">
               {aboutStats.map(stat => (
-                <div key={stat.label} className="glass-card about-stat-card">
-                  <div className="about-stat-icon">{stat.icon}</div>
-                  <div className="stat-number about-stat-number">{stat.num}</div>
-                  <div className="stat-label about-stat-label">{stat.label}</div>
+                <div key={stat.label} className="ogdr-card about-stat-card">
+                  <div className="about-stat-icon" aria-hidden="true">{stat.icon}</div>
+                  <div className="about-stat-number">{stat.num}</div>
+                  <div className="about-stat-label">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -42,77 +57,94 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="story" className="about-section about-story" style={{ padding: '80px 0' }}>
+      {/* STORY */}
+      <section id="story" className="ogdr-band about-story">
         <div className="container">
           <div className="about-story-grid">
-            <div style={{ minWidth: 0 }}>
+            <div className="about-story-copy">
               <span className="section-label">Our Story</span>
-              <h2 className="display-lg" style={{ marginBottom: 28 }}>FOUNDED ON <span className="text-gradient">FRUSTRATION</span></h2>
-              <p style={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.9, marginBottom: 20 }}>{BUSINESS_NAME} started in 2020 when our founders kept hearing the same stories — surprise bills after the work began, full door replacements pushed for a $250 spring fix, and no-shows from companies that never called back.</p>
-              <p style={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.9, marginBottom: 20 }}>We built a small team around three rules: arrive when we say we will, quote the real number before a wrench turns, and leave the door balanced and safe before we drive away.</p>
-              <p style={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.9, marginBottom: 32 }}>Five years and {JOBS_TOTAL} jobs across Ottawa later, repeat customers and word of mouth tell us those rules still matter to the people who call us.</p>
-              <div style={{ padding: '22px 26px', background: 'rgba(249,115,22,0.08)', borderLeft: '4px solid var(--orange)', borderRadius: '0 14px 14px 0', marginBottom: 32 }}>
-                <p style={{ color: 'rgba(255,255,255,0.9)', fontWeight: 600,  lineHeight: 1.8, margin: 0 }}>
-                  "We fix doors — but what people remember is knowing the price upfront, the door actually working, and someone local picking up the phone."
-                </p>
-              </div>
+              <h2 className="display-lg about-h2">FOUNDED ON <span className="text-gradient">FRUSTRATION</span></h2>
+              <p>{BUSINESS_NAME} started in 2020 when our founders kept hearing the same stories — surprise bills after the work began, full door replacements pushed for a $250 spring fix, and no-shows from companies that never called back.</p>
+              <p>We built a small team around three rules: arrive when we say we will, quote the real number before a wrench turns, and leave the door balanced and safe before we drive away.</p>
+              <p>Five years and {JOBS_TOTAL} jobs across Ottawa later, repeat customers and word of mouth tell us those rules still matter to the people who call us.</p>
+              <blockquote className="about-quote">
+                &ldquo;We fix doors — but what people remember is knowing the price upfront, the door actually working, and someone local picking up the phone.&rdquo;
+              </blockquote>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
-              {aboutStoryCards.map(item => (
-                <div key={item.title} className="glass-card" style={{ padding: '18px 22px', display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-                  <span style={{ fontSize: '1.5rem', flexShrink: 0 }}>{item.icon}</span>
-                  <div>
-                    <div style={{ fontWeight: 700, color: 'white', marginBottom: 4 }}>{item.title}</div>
-                    <div style={{ color: 'var(--gray-400)', fontSize: '0.87rem', lineHeight: 1.65 }}>{item.desc}</div>
-                  </div>
-                </div>
-              ))}
+            <div className="about-credentials">
+              <div className="about-credentials-head">
+                <span className="ogdr-card-kicker">Why homeowners trust us</span>
+                <h3 className="ogdr-card-title">Local Ottawa credentials</h3>
+              </div>
+              <ul className="about-credentials-list">
+                {aboutStoryCards.map(item => (
+                  <li key={item.title} className="about-credential">
+                    <span className="about-credential-icon" aria-hidden="true">{item.icon}</span>
+                    <div>
+                      <div className="about-credential-title">{item.title}</div>
+                      <div className="about-credential-desc">{item.desc}</div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section style={{ padding: '80px 0', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      {/* VALUES */}
+      <section className="ogdr-band ogdr-band--alt about-values">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: 60 }}>
+          <div className="ogdr-section-head">
             <span className="section-label">What Drives Us</span>
-            <h2 className="display-lg">OUR CORE <span className="text-gradient">VALUES</span></h2>
+            <h2 className="display-lg about-h2">OUR CORE <span className="text-gradient">VALUES</span></h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24 }}>
-            {[
-              { icon: '🤝', title: 'Honesty First', desc: 'You see the full price in writing before work starts. If a repair beats a replacement, we say so — even when it means a smaller bill.' },
-              { icon: '⚡', title: 'Fast Response', desc: 'Same-day service 7 days a week. Emergency calls answered within 90 minutes across all Ottawa — no overtime premium.' },
-              { icon: '🏆', title: 'Premium Parts Only', desc: 'Every truck carries LiftMaster, Chamberlain, Garaga, and Clopay parts. We never substitute cheap hardware.' },
-              { icon: '❄️', title: 'Ottawa Climate Experts', desc: 'Specializing in how Ottawa extreme temperature swings affect every component of a garage door system.' },
-              { icon: '🏘️', title: 'True Local Business', desc: 'Not a franchise or call centre. A real Ottawa family that lives here, hires local, and genuinely cares about this community.' },
-              { icon: '💯', title: 'We Stand Behind Our Work', desc: 'All labour guaranteed 90 days minimum. If something is not right after we leave, we come back and fix it — no questions asked.' },
-            ].map((v, i) => (
-              <div key={i} className="glass-card" style={{ padding: 32, position: 'relative', overflow: 'hidden' }}>
-                <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: 'linear-gradient(90deg, var(--orange), transparent)' }} />
-                <div style={{ fontSize: '2.5rem', marginBottom: 18 }}>{v.icon}</div>
-                <h3 style={{ fontFamily: 'var(--font-display)',  fontWeight: 900, fontSize: '1.3rem', color: 'white', marginBottom: 12 }}>{v.title}</h3>
-                <p style={{ color: 'var(--gray-400)', lineHeight: 1.8, fontSize: '0.91rem' }}>{v.desc}</p>
+          <div className="about-values-grid">
+            {values.map((v) => (
+              <div key={v.title} className="ogdr-card about-value-card">
+                <div className="about-value-icon" aria-hidden="true">{v.icon}</div>
+                <h3 className="about-value-title">{v.title}</h3>
+                <p className="about-value-desc">{v.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section style={{ background: 'var(--orange)', padding: '80px 0', textAlign: 'center' }}>
-        <div className="container" style={{ maxWidth: 600, margin: '0 auto' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem,5vw,3rem)', fontWeight: 900,  color: 'white', marginBottom: 16, lineHeight: 1.1 }}>
-            EXPERIENCE THE {BUSINESS_NAME.toUpperCase()} DIFFERENCE
-          </h2>
-          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', marginBottom: 36, lineHeight: 1.8 }}>
-            Join {JOBS_TOTAL} Ottawa neighbours who trust {BUSINESS_NAME} for honest, reliable garage door service.
-          </p>
-          <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href={PHONE_HREF} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'white', color: '#ea580c', fontWeight: 800, fontSize: '1.1rem', padding: '16px 36px', borderRadius: 100, textDecoration: 'none' }}>
-              📞 {PHONE}
-            </a>
-            <a href="/services" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.15)', color: 'white', fontWeight: 700, fontSize: '1rem', padding: '16px 32px', borderRadius: 100, textDecoration: 'none', border: '2px solid rgba(255,255,255,0.5)' }}>
-              View Services →
-            </a>
+      {/* SERVICE AREA */}
+      <section className="ogdr-band about-areas">
+        <div className="container">
+          <div className="about-areas-grid">
+            <div>
+              <span className="section-label">Where We Work</span>
+              <h2 className="display-lg about-h2">SERVING OTTAWA &amp; SURROUNDING COMMUNITIES</h2>
+              <p className="about-areas-text">
+                From the west end to the east end and the communities beyond, our vans cover Ottawa and {aboutStats.find(s => s.label === 'Areas Served')?.num || '37'} service areas. Same-day repairs, opener fixes, and new installs — with the same upfront pricing everywhere we go.
+              </p>
+              <a href="/areas" className="btn-secondary">See all service areas →</a>
+            </div>
+            <ul className="about-area-list">
+              {areas.map(a => (
+                <li key={a.slug}><a href={`/areas/${a.slug}`}>{a.name}</a></li>
+              ))}
+              <li className="about-area-more"><a href="/areas">+ more areas</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="ogdr-cta-band ogdr-cta-band--orange">
+        <div className="container ogdr-cta-inner">
+          <div>
+            <h2 className="ogdr-cta-title">EXPERIENCE THE {BUSINESS_NAME.toUpperCase()} DIFFERENCE</h2>
+            <p className="ogdr-cta-text">
+              Join {JOBS_TOTAL} Ottawa neighbours who trust {BUSINESS_NAME} for honest, reliable garage door service.
+            </p>
+          </div>
+          <div className="ogdr-cta-actions">
+            <a href={PHONE_HREF} className="btn-primary ogdr-cta-btn">📞 {PHONE}</a>
+            <a href="/booking" className="ogdr-cta-outline">Book a visit →</a>
           </div>
         </div>
       </section>

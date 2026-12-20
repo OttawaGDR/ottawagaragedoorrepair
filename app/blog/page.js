@@ -36,7 +36,7 @@ export default function BlogPage() {
           <h1 className="display-xl" style={{ marginBottom: 20 }}>
             TIPS FOR<br /><span className="text-gradient">OTTAWA</span><br />HOMEOWNERS
           </h1>
-          <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', lineHeight: 1.8 }}>
+          <p style={{ color: 'var(--ink-muted)', fontSize: '1.05rem', lineHeight: 1.8 }}>
             Practical garage door repair, maintenance, and buying advice from our Ottawa technicians.
           </p>
         </div>
@@ -46,16 +46,16 @@ export default function BlogPage() {
         <div className="container">
           <span className="section-label">Featured Article</span>
           <a href={'/blog/' + featured.slug} className="glass-card" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0, textDecoration: 'none', color: 'inherit', overflow: 'hidden', marginTop: 16 }}>
-            <div style={{ background: 'linear-gradient(135deg, var(--navy-mid), var(--navy-light))', minHeight: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '6rem', position: 'relative' }}>
+            <div style={{ background: 'linear-gradient(135deg, #f4f4f1, #e9e9e4)', minHeight: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '6rem', position: 'relative' }}>
               <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 50%, rgba(249,115,22,0.12), transparent 70%)' }} />
               {featured.emoji}
             </div>
             <div style={{ padding: '48px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <span className="service-tag" style={{ marginBottom: 20, display: 'inline-block', width: 'fit-content' }}>{featured.cat}</span>
-              <h2 style={{ fontFamily: 'var(--font-body)', fontWeight: 800, fontSize: 'clamp(1.2rem,2.5vw,1.6rem)', lineHeight: 1.35, color: 'white', marginBottom: 16 }}>{featured.title}</h2>
+              <h2 style={{ fontFamily: 'var(--font-body)', fontWeight: 800, fontSize: 'clamp(1.2rem,2.5vw,1.6rem)', lineHeight: 1.35, color: 'var(--ink)', marginBottom: 16 }}>{featured.title}</h2>
               <p style={{ color: 'var(--gray-400)', lineHeight: 1.75, fontSize: '0.95rem', marginBottom: 24 }}>{featured.excerpt}</p>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', gap: 20, fontSize: '0.82rem', color: 'rgba(255,255,255,0.4)' }}>
+                <div style={{ display: 'flex', gap: 20, fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
                   <span>📅 {featured.date}</span>
                   <span>⏱ {featured.readTime}</span>
                 </div>

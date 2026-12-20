@@ -252,7 +252,7 @@ export default async function BlogPostPage({ params }) {
       <section style={{ padding: '120px 0', textAlign: 'center' }}>
         <div className="container">
           <div style={{ fontSize: '4rem', marginBottom: 24 }}>🔍</div>
-          <h1 style={{ fontFamily: 'var(--font-display)',  fontWeight: 900, fontSize: '3rem', color: 'white', marginBottom: 16 }}>POST NOT FOUND</h1>
+          <h1 style={{ fontFamily: 'var(--font-display)',  fontWeight: 900, fontSize: '3rem', color: 'var(--ink)', marginBottom: 16 }}>POST NOT FOUND</h1>
           <p style={{ color: 'var(--gray-400)', marginBottom: 32 }}>This article doesn't exist or may have moved.</p>
           <a href="/blog" className="btn-primary">← Back to Blog</a>
         </div>
@@ -287,7 +287,7 @@ export default async function BlogPostPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       {/* HERO */}
-      <section style={{ padding: '60px 0 40px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '60px 0 40px', borderBottom: '1px solid var(--border)' }}>
         <div className="container" style={{ maxWidth: 800, margin: '0 auto' }}>
           <nav style={{ marginBottom: 24, fontSize: '0.85rem', color: 'var(--gray-400)' }}>
             <a href="/" style={{ color: 'var(--gray-400)', textDecoration: 'none' }}>Home</a>
@@ -311,13 +311,13 @@ export default async function BlogPostPage({ params }) {
       <section style={{ padding: '60px 0' }}>
         <div className="container" style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 64, alignItems: 'start', maxWidth: 1100, margin: '0 auto' }}>
           <article>
-            <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.85)', lineHeight: 1.9, marginBottom: 48,  borderLeft: '4px solid var(--orange)', paddingLeft: 24 }}>
+            <p style={{ fontSize: '1.1rem', color: 'var(--ink-soft)', lineHeight: 1.9, marginBottom: 48,  borderLeft: '4px solid var(--orange)', paddingLeft: 24 }}>
               {post.intro}
             </p>
             {post.sections.map((section, i) => (
               <div key={i} style={{ marginBottom: 44 }}>
-                <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', color: 'white', marginBottom: 16, lineHeight: 1.3, fontWeight: 700 }}>{section.heading}</h2>
-                <p style={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.9, fontSize: '0.97rem' }}>{section.content}</p>
+                <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', color: 'var(--ink)', marginBottom: 16, lineHeight: 1.3, fontWeight: 700 }}>{section.heading}</h2>
+                <p style={{ color: 'var(--ink-soft)', lineHeight: 1.9, fontSize: '0.97rem' }}>{section.content}</p>
               </div>
             ))}
 
@@ -333,25 +333,25 @@ export default async function BlogPostPage({ params }) {
           {/* SIDEBAR */}
           <aside style={{ position: 'sticky', top: 100 }}>
             <div className="glass-card" style={{ padding: 28, marginBottom: 24 }}>
-              <div style={{ fontWeight: 800, color: 'white', marginBottom: 6, fontSize: '1rem', display: 'flex', alignItems: 'center', gap: 8 }}><Icon name="emergency" size={22} style={{ color: 'var(--orange)' }} /> Need Help Now?</div>
+              <div style={{ fontWeight: 800, color: 'var(--ink)', marginBottom: 6, fontSize: '1rem', display: 'flex', alignItems: 'center', gap: 8 }}><Icon name="emergency" size={22} style={{ color: 'var(--orange)' }} /> Need Help Now?</div>
               <p style={{ color: 'var(--gray-400)', fontSize: '0.85rem', lineHeight: 1.7, marginBottom: 20 }}>We arrive in 90 minutes or less across all Ottawa. Same-day service 7 days a week.</p>
               <a href={PHONE_HREF} className="btn-primary" style={{ width: '100%', justifyContent: 'center', fontSize: '0.9rem', display: 'inline-flex', alignItems: 'center', gap: 8 }}><Icon name="phone" size={20} /> {PHONE}</a>
             </div>
             <div className="glass-card" style={{ padding: 28, marginBottom: 24 }}>
-              <div style={{ fontWeight: 800, color: 'white', marginBottom: 16, fontSize: '0.85rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Quick Pricing</div>
+              <div style={{ fontWeight: 800, color: 'var(--ink)', marginBottom: 16, fontSize: '0.85rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Quick Pricing</div>
               {[['Spring Replacement', '$220–350'], ['Opener Install', '$195+'], ['New Openers', 'From $650'], ['Cable Repair', '$170–250'], ['Panel Repair', 'From $170'], ['Maintenance', '$150'], ['Opener Gear', 'From $250']].map(([service, price]) => (
-                <div key={service} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.06)', fontSize: '0.85rem' }}>
+                <div key={service} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid var(--border)', fontSize: '0.85rem' }}>
                   <span style={{ color: 'var(--gray-400)' }}>{service}</span>
                   <span style={{ color: 'var(--orange)', fontWeight: 700 }}>{price}</span>
                 </div>
               ))}
             </div>
             <div className="glass-card" style={{ padding: 28 }}>
-              <div style={{ fontWeight: 800, color: 'white', marginBottom: 16, fontSize: '0.85rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>More Articles</div>
+              <div style={{ fontWeight: 800, color: 'var(--ink)', marginBottom: 16, fontSize: '0.85rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>More Articles</div>
               {Object.entries(posts).filter(([s]) => s !== slug).slice(0, 4).map(([s, p]) => (
                 <a key={s} href={`/blog/${s}`} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 14, textDecoration: 'none' }}>
                   <span style={{ fontSize: '1.2rem', flexShrink: 0 }}>{p.emoji}</span>
-                  <span style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.65)', lineHeight: 1.45 }}>{p.title}</span>
+                  <span style={{ fontSize: '0.82rem', color: 'var(--ink-muted)', lineHeight: 1.45 }}>{p.title}</span>
                 </a>
               ))}
             </div>

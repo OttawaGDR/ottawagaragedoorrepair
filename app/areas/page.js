@@ -64,7 +64,7 @@ export default function AreasPage() {
           </nav>
           <div style={{ maxWidth: 700 }}>
             <span className="badge" style={{ marginBottom: 24 }}>Ottawa Areas Only</span>
-            <h1 className="display-xl" style={{ marginBottom: 24, color: 'white' }}>
+            <h1 className="display-xl" style={{ marginBottom: 24 }}>
               WE COME TO<br />
               <span className="text-gradient glow-text">YOUR DOOR</span><br />
               <span className="orange-outline">OTTAWA</span>
@@ -78,11 +78,11 @@ export default function AreasPage() {
             </div>
           </div>
         </div>
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 80, background: 'linear-gradient(transparent, var(--navy))', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 80, background: 'linear-gradient(transparent, var(--bg-alt))', pointerEvents: 'none' }} />
       </section>
 
       {/* STATS */}
-      <section style={{ background: 'var(--navy-mid)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+      <section style={{ background: 'var(--bg-alt)', borderBottom: '1px solid var(--border)' }}>
         <div className="container">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 0 }}>
             {[
@@ -91,7 +91,7 @@ export default function AreasPage() {
               { number: '24/7', label: 'Emergency Service' },
               { number: '<90', label: 'Min Response' },
             ].map((s, i) => (
-              <div key={i} style={{ padding: '32px 24px', textAlign: 'center', borderRight: i < 3 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
+              <div key={i} style={{ padding: '32px 24px', textAlign: 'center', borderRight: i < 3 ? '1px solid var(--border)' : 'none' }}>
                 <div className="stat-number" style={{ fontSize: '2.8rem' }}>{s.number}</div>
                 <div className="stat-label">{s.label}</div>
               </div>
@@ -101,7 +101,7 @@ export default function AreasPage() {
       </section>
 
       {/* AREAS GRID */}
-      <section id="areas-grid" className="section" style={{ background: 'var(--navy)' }}>
+      <section id="areas-grid" className="section" style={{ background: 'var(--bg-alt)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: 64 }}>
             <span className="section-label">Choose Your Area</span>
@@ -137,8 +137,8 @@ export default function AreasPage() {
                   {area.highlight}
                 </p>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 16, borderTop: '1px solid rgba(255,255,255,0.07)' }}>
-                  <span style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.35)', fontWeight: 600 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 16, borderTop: '1px solid var(--border)' }}>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', fontWeight: 600 }}>
                     👥 Pop. {area.population}
                   </span>
                   <span style={{ color: area.color, fontWeight: 700, fontSize: '0.88rem' }}>

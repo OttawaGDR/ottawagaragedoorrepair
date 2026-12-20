@@ -59,7 +59,7 @@ export default async function AreaPage({ params }) {
 
   if (!area) {
     return (
-      <div style={{ padding: 100, textAlign: 'center', color: 'white', minHeight: '60vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ padding: 100, textAlign: 'center', color: 'var(--ink)', minHeight: '60vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ fontSize: '3rem', marginBottom: 20 }}>📍</div>
         <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', marginBottom: 16 }}>Area Not Found</h1>
         <p style={{ color: 'var(--gray-400)', marginBottom: 32 }}>Looking for: "{suburb}"</p>
@@ -171,7 +171,7 @@ export default async function AreaPage({ params }) {
                   ? areaContent.intro
                   : `Fast, reliable garage door repair in ${area.name}, Ottawa. Our local technicians provide same-day service for springs, openers, cables, and emergency repairs across ${area.name} and surrounding areas.`}
               </p>
-              <p style={{ color: 'rgba(255,255,255,0.5)', lineHeight: 1.7, fontSize: '0.92rem', marginBottom: 32 }}>
+              <p style={{ color: 'var(--ink-muted)', lineHeight: 1.7, fontSize: '0.92rem', marginBottom: 32 }}>
                 {area.localNote}
               </p>
               <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 32 }}>
@@ -229,11 +229,11 @@ export default async function AreaPage({ params }) {
             </div>
           </div>
         </div>
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 80, background: 'linear-gradient(transparent, var(--navy))', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 80, background: 'linear-gradient(transparent, var(--bg))', pointerEvents: 'none' }} />
       </section>
 
       {areaPhoto && (
-        <section className="show-mobile" style={{ padding: '0 0 32px', background: 'var(--navy)' }}>
+        <section className="show-mobile" style={{ padding: '0 0 32px', background: 'var(--bg)' }}>
           <div className="container">
             <figure className="service-detail-photo area-hero-photo" style={{ margin: 0, borderRadius: 16, overflow: 'hidden' }}>
               <GalleryImage src={areaPhoto.src} alt={areaPhoto.alt} caption={areaPhoto.caption} />
@@ -438,7 +438,7 @@ export default async function AreaPage({ params }) {
       </section>
 
       {/* SERVICES IN THIS AREA */}
-      <section id="services" className="section" style={{ background: 'var(--navy)' }}>
+      <section id="services" className="section" style={{ background: 'var(--bg-alt)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: 52 }}>
             <span className="section-label">Available In {area.name}</span>
@@ -461,7 +461,7 @@ export default async function AreaPage({ params }) {
       </section>
 
       {/* FAQ */}
-      <section className="section" style={{ background: 'var(--navy-mid)' }}>
+      <section className="section" style={{ background: 'var(--bg)' }}>
         <div className="container" style={{ maxWidth: 800, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <span className="section-label">{area.name} FAQ</span>
@@ -498,7 +498,7 @@ export default async function AreaPage({ params }) {
       </section>
 
       {/* OTHER AREAS */}
-      <section className="section-sm" style={{ background: 'var(--navy)' }}>
+      <section className="section-sm" style={{ background: 'var(--bg-alt)', borderTop: '1px solid var(--border)' }}>
         <div className="container" style={{ textAlign: 'center' }}>
           <p style={{ color: 'var(--gray-400)', marginBottom: 20, fontWeight: 600, fontSize: '0.85rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Also Serving</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
