@@ -13,11 +13,6 @@ const nextConfig: NextConfig = {
         hostname: "www.garagedoorsolutionsottawa.ca",
         pathname: "/**",
       },
-      {
-        protocol: "https",
-        hostname: "img1.wsimg.com",
-        pathname: "/**",
-      },
     ],
   },
 };

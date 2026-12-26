@@ -29,7 +29,7 @@ const realJobs = [
     time: '60 min',
     location: 'Kanata',
     color: '#3b82f6',
-    image: '/images/garage-door-cable-repair-ottawa.png',
+    image: '/images/jobs/ogdr-lift-cable-and-bracket.jpg',
     imageAlt: 'Garage door lift cable, rollers, and bottom brackets for cable repair',
   },
   {
@@ -58,7 +58,7 @@ const realJobs = [
     time: '90 min',
     location: 'Nepean',
     color: '#ef4444',
-    image: '/images/garage-door-emergency-repair-ottawa.jpg',
+    image: '/images/jobs/ogdr-interior-two-white-doors.jpg',
     imageAlt: 'Garage door off track and hanging at an angle — emergency repair Ottawa',
   },
   {
@@ -89,7 +89,7 @@ const realJobs = [
     time: '6 hours',
     location: 'Gloucester',
     color: '#f97316',
-    image: '/images/garage-door-new-install-gloucester.jpg',
+    image: '/images/jobs/ogdr-dark-double-doors-exterior.jpg',
     imageAlt: 'New white raised-panel garage door installation on brick home in Gloucester, Ottawa',
   },
 ];
