@@ -109,8 +109,8 @@ function Hero() {
           <div className="hero-media">
             <div className="hero-photo-frame">
               <img
-                src="/images/garage-door-panel-repair-ottawa.jpg"
-                alt="Garage door panel and track repair completed on a residential door"
+                src="/images/jobs/ogdr-white-interior-door-shelves.jpg"
+                alt="White sectional garage door seen from inside, with storage shelves on both sides"
                 width={800}
                 height={600}
                 fetchPriority="high"
